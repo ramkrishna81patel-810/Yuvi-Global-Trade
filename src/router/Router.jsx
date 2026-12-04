@@ -10,6 +10,7 @@ import VerifyOtp from '../components/auth/verfiyotp/VerifyOtp';
 import ResetPassword from '../components/auth/resetpassword/ResetPassword';
 import FeatureDetails from '../pages/WhyChoose/FeatureDetails';
 import RequestQuote from '../pages/RequestQuote/RequestQuote';
+import EnquiryComponent from '../pages/productSection/ProductEnquiry';
 
 
 const AllRouter = () => {
@@ -36,6 +37,7 @@ const AllRouter = () => {
                     />
 
                     <Route path="/request-quote" element={<RequestQuote />} />
+                    <Route path="/product-enquiry/:id" element={<EnquiryComponent />} />
 
 
                 </Route>

@@ -143,6 +143,265 @@
     background-color: #164e36 !important;
 }
 
+.product-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.product-enquiry-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.product-enquire-now {
+    background-color: #198754 !important;
+    color: #fff !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    padding: 12px !important;
+    border-radius: 6px !important;
+}
+
+.product-enquire-now:hover {
+    background-color: #164e36 !important;
+}
+
+/* product enquriey */
+
+
+/* Main Page */
+.enquiry-page {
+    background: #f8f9fa;
+    padding: 45px 0 70px;
+    min-height: 80vh;
+}
+
+/* Back Button */
+.enquiry-back-btn {
+    color: #287a45 !important;
+    font-weight: 600 !important;
+    margin-bottom: 25px !important;
+    text-transform: none !important;
+}
+
+/* Main Layout */
+.enquiry-wrapper {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+}
+
+/* Left Information */
+.enquiry-info {
+    background: #287a45;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.enquiry-tag {
+    color: #ffffff;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 20px !important;
+}
+
+.enquiry-info-title {
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #f5f8f5;
+    margin-bottom: 18px !important;
+}
+
+.enquiry-info-description {
+    color: #f5f8f5;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+    margin-bottom: 35px !important;
+}
+
+/* Information Steps */
+.enquiry-info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.enquiry-info-item span {
+    min-width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #287a45;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.enquiry-info-item p {
+    color: #f5f8f5;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Form Card */
+.enquiry-form-card {
+    padding: 45px 40px !important;
+    background: #ffffff !important;
+}
+
+.enquiry-form-card .MuiOutlinedInput-notchedOutline {
+    border: 2px solid #d1d5db !important;
+}
+
+.enquiry-form-card .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #287a45 !important;
+}
+
+.enquiry-form-card .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #287a45 !important;
+    border-width: 2px !important;
+}
+
+.enquiry-form-card .MuiInputLabel-root {
+    color: #666666 !important;
+}
+
+.enquiry-form-card .MuiInputLabel-root.Mui-focused {
+    color: #287a45 !important;
+}
+
+.enquiry-form-title {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #287a45;
+    margin-bottom: 8px !important;
+}
+
+.enquiry-form-subtitle {
+    font-size: 14px !important;
+    color: #287a45;
+    margin-bottom: 28px !important;
+}
+
+/* Form Grid */
+.enquiry-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+}
+
+.enquiry-message-field,
+.enquiry-quantity-field,
+.enquiry-size-field {
+    grid-column: 1 / -1;
+}
+
+/* Submit Button */
+.enquiry-submit-btn {
+    margin-top: 28px !important;
+    padding: 14px !important;
+    background: #287a45 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    gap: 12px !important;
+    transition: 0.3s ease !important;
+}
+
+.enquiry-submit-btn:hover {
+    background: #287a45 !important;
+}
+
+/* Tablet Responsive */
+@media (max-width: 900px) {
+
+    .enquiry-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .enquiry-info {
+        padding: 40px 35px;
+    }
+
+    .enquiry-info-title {
+        font-size: 28px !important;
+    }
+
+    .enquiry-form-card {
+        padding: 35px !important;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .enquiry-page {
+        padding: 25px 0 40px;
+    }
+
+    .enquiry-back-btn {
+        margin-bottom: 15px !important;
+    }
+
+    .enquiry-info {
+        padding: 30px 22px;
+    }
+
+    .enquiry-info-title {
+        font-size: 25px !important;
+    }
+
+    .enquiry-info-description {
+        font-size: 14px !important;
+    }
+
+    .enquiry-info-item {
+        gap: 12px;
+    }
+
+    .enquiry-info-item p {
+        font-size: 13px;
+    }
+
+    .enquiry-form-card {
+        padding: 28px 20px !important;
+    }
+
+    .enquiry-form-title {
+        font-size: 22px !important;
+    }
+
+    .enquiry-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .enquiry-message-field {
+        grid-column: auto;
+    }
+
+    .enquiry-submit-btn {
+        margin-top: 22px !important;
+    }
+}
+
+
+
 /* Responsive */
 @media (max-width: 767px) {
     .product-section {

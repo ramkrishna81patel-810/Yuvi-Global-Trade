@@ -19,7 +19,7 @@ import LoginIcon from "@mui/icons-material/Login";
 import "../auth.css";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { loginUser } from "../../../redux-toolkit/feature/createSlice";
+// import { loginUser } from "../../../redux-toolkit/feature/createSlice";
 import { toast } from "react-toastify";
 
 const YuviBagIcon = () => {
@@ -96,7 +96,7 @@ const Login = () => {
 
         try {
             const result = await dispatch(
-                loginUser(formData)
+                // loginUser(formData)
             ).unwrap();
 
 

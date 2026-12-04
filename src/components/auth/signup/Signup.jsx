@@ -19,7 +19,7 @@ import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useNavigate } from "react-router-dom";
 import "../auth.css";
 import { useDispatch } from "react-redux";
-import { registerUser } from "../../../redux-toolkit/feature/createSlice";
+// import { registerUser } from "../../../redux-toolkit/feature/createSlice";
 import { toast } from "react-toastify";
 
 // YUVI BAG LOGO
@@ -84,7 +84,7 @@ const Register = () => {
 
         try {
             const result = await dispatch(
-                registerUser(formData)
+                // registerUser(formData)
             ).unwrap();
 
             if (result.status === 201) {

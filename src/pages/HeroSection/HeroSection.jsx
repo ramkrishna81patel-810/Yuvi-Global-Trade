@@ -41,10 +41,10 @@ const HeroSection = () => {
                 effect="fade"
                 loop={true}
                 autoplay={{
-                    delay: 4000,
+                    delay: 2000,
                     disableOnInteraction: false
                 }}
-                navigation={true}
+                navigation={false}
                 pagination={{ clickable: true }}
                 className="hero-swiper"
             >
@@ -74,7 +74,7 @@ const HeroSection = () => {
                                             {slide.description}
                                         </Typography>
 
-                                     
+
 
                                     </Box>
                                 </Container>

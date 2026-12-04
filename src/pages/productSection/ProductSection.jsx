@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect } from "react";
 import { Box, Container, Typography, Button } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ProductCard from "./ProductCard";
@@ -10,6 +10,9 @@ import customPaperBagImage from '../images/custom-paper-bags.jpg'
 import foodPaperBagImage from "../images/food-packing-bags.jpg";
 import groceryPaperBagImage from "../images/grocery-paper-bags.jpg";
 import handlePaperBagImage from "../images/handle-paper-bags.jpg";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { getProducts } from "../../redux-toolkit/feature/productApi";
 
 const products = [
     {
@@ -63,6 +66,15 @@ const products = [
 ];
 
 const ProductSection = () => {
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const { products } = useSelector((state) => state?.products);
+    console.log(products, 'products')
+
+
+    useEffect(() => {
+        dispatch(getProducts());
+    }, [])
     return (
         <Box className="product-section" id="products">
             <Container maxWidth="lg">
@@ -91,17 +103,26 @@ const ProductSection = () => {
 
                 {/* Product Grid */}
                 <Box className="product-grid">
+                    {products?.data?.map((product) => (
+                        <Box key={product.id} className="product-column">
 
-                    {products.map(function (product) {
-                        console.log("Rendering product:", product); // Debugging log
-                        return (
-                            <Box key={product.id} className="product-column">
-                                <ProductCard product={product} />
+                            <ProductCard product={product} />
+
+                            <Box className="product-enquiry-btn">
+                                <Button
+                                    variant="contained"
+                                    fullWidth
+                                    className="product-enquire-now"
+                                    onClick={() => navigate('/product-enquiry/' + product._id)}
+                                >
+                                    Enquire Now
+                                    <ArrowForwardIcon />
+                                </Button>
                             </Box>
-                        );
-                    })}
 
-                </Box>
+                        </Box>
+                    ))}
+                </Box> 
 
 
 
@@ -114,6 +135,17 @@ const ProductSection = () => {
                         endIcon={<ArrowForwardIcon />}
                     >
                         View All Products
+                    </Button>
+                </Box>
+
+                <Box className="product-footer">
+                    <Button
+                        variant="contained"
+                        href="/products"
+                        className="product-view-all"
+                        endIcon={<ArrowForwardIcon />}
+                    >
+                        Enquire Now
                     </Button>
                 </Box>
 
