@@ -1,6 +1,7 @@
 
 import { createSlice } from '@reduxjs/toolkit';
 import { getProducts, productEnquiry } from './productApi';
+import { addRequestQuote } from './requestQuote';
 
 
 const initialState = {
@@ -101,6 +102,13 @@ const authSlice = createSlice({
             state.error = action.payload;
             state.success = false;
         });
+
+        builder.addCase(addRequestQuote.fulfilled, (state, action) => {
+            state.loading = false;
+            state.success = true;
+            state.error = null;
+        });
+
 
     },
 });

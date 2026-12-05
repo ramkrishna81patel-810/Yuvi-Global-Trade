@@ -23,6 +23,7 @@ import "./requestquote.css";
 import { useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getProducts } from "../../redux-toolkit/feature/productApi";
+import { addRequestQuote } from "../../redux-toolkit/feature/requestQuote";
 
 
 const RequestQuote = () => {
@@ -39,13 +40,15 @@ const RequestQuote = () => {
         companyName: "",
         email: "",
         mobile: "",
-        productId: productId,
+        productId: productId || "",
         quantity: "",
         size: "",
+        material: "",
+        gsm: "",
         printing: "",
+        handleType: "",
         message: ""
     });
-
     const [loading, setLoading] = useState(false);
 
 
@@ -68,7 +71,10 @@ const RequestQuote = () => {
             productId: "",
             quantity: "",
             size: "",
+            material: "",
+            gsm: "",
             printing: "",
+            handleType: "",
             message: ""
         });
     };
@@ -92,7 +98,9 @@ const RequestQuote = () => {
                 productId:
                     quoteType === "Product"
                         ? formData.productId
-                        : null,
+                        : formData.productId === "not-listed"
+                            ? null
+                            : formData.productId || null,
 
                 quantity: Number(formData.quantity),
 
@@ -100,21 +108,16 @@ const RequestQuote = () => {
 
                 customDetails: {
                     size: formData.size,
-                    material: "",
-                    gsm: "",
+                    material: formData.material,
+                    gsm: formData.gsm,
                     printing: formData.printing,
-                    handleType: ""
+                    handleType: formData.handleType
                 }
             };
 
-            const response = await API.post(
-                "/quote-request/add",
-                quoteRequestData
-            );
 
-            toast.success(
-                response.data.message || "Quote request submitted successfully"
-            );
+
+            dispatch(addRequestQuote(quoteRequestData))
 
             resetForm();
 
@@ -326,26 +329,60 @@ const RequestQuote = () => {
                                 )}
 
                                 {quoteType === "Custom" && (
-                                    <Grid size={{ xs: 12, sm: 6 }}>
-                                        <TextField
-                                            select
-                                            fullWidth
-                                            label="Choose Existing Product (Optional)"
-                                            name="productId"
-                                            value={formData.productId || ""}
-                                            onChange={handleChange}
-                                        >
-                                            <MenuItem value="not-listed">
-                                                Not Listed - Custom Product
-                                            </MenuItem>
+                                    <>
+                                        {/* Material */}
+                                        <Grid size={{ xs: 12, sm: 6 }}>
+                                            <TextField
+                                                select
+                                                fullWidth
+                                                label="Material"
+                                                name="material"
+                                                value={formData.material}
+                                                onChange={handleChange}
+                                            >
+                                                <MenuItem value="Kraft Paper">Kraft Paper</MenuItem>
+                                                <MenuItem value="Recycled Paper">Recycled Paper</MenuItem>
+                                                <MenuItem value="Art Paper">Art Paper</MenuItem>
+                                                <MenuItem value="Duplex Paper">Duplex Paper</MenuItem>
+                                            </TextField>
+                                        </Grid>
 
-                                            {products?.data?.map((product) => (
-                                                <MenuItem key={product._id} value={product._id}>
-                                                    {product.Productname}
-                                                </MenuItem>
-                                            ))}
-                                        </TextField>
-                                    </Grid>
+                                        {/* GSM */}
+                                        <Grid size={{ xs: 12, sm: 6 }}>
+                                            <TextField
+                                                select
+                                                fullWidth
+                                                label="GSM"
+                                                name="gsm"
+                                                value={formData.gsm}
+                                                onChange={handleChange}
+                                            >
+                                                <MenuItem value="80 GSM">80 GSM</MenuItem>
+                                                <MenuItem value="100 GSM">100 GSM</MenuItem>
+                                                <MenuItem value="120 GSM">120 GSM</MenuItem>
+                                                <MenuItem value="150 GSM">150 GSM</MenuItem>
+                                                <MenuItem value="180 GSM">180 GSM</MenuItem>
+                                            </TextField>
+                                        </Grid>
+
+                                        {/* Handle Type */}
+                                        <Grid size={{ xs: 12, sm: 6 }}>
+                                            <TextField
+                                                select
+                                                fullWidth
+                                                label="Handle Type"
+                                                name="handleType"
+                                                value={formData.handleType}
+                                                onChange={handleChange}
+                                            >
+                                                <MenuItem value="Twisted Handle">Twisted Handle</MenuItem>
+                                                <MenuItem value="Flat Handle">Flat Handle</MenuItem>
+                                                <MenuItem value="Rope Handle">Rope Handle</MenuItem>
+                                                <MenuItem value="Die Cut Handle">Die Cut Handle</MenuItem>
+                                                <MenuItem value="No Handle">No Handle</MenuItem>
+                                            </TextField>
+                                        </Grid>
+                                    </>
                                 )}
                                 {/* Quantity */}
 

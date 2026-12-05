@@ -1,0 +1,177 @@
+
+.thankyou-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 0;
+    background: #f5faf6;
+}
+
+.thankyou-card {
+    max-width: 720px;
+    margin: auto;
+    padding: 50px 45px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e3eee5;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(34, 100, 55, 0.08);
+}
+
+.thankyou-icon {
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e5f5e9;
+}
+
+.thankyou-icon svg {
+    font-size: 65px;
+    color: #26964b;
+}
+
+.thankyou-subtitle {
+    color: #26964b;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 10px !important;
+}
+
+.thankyou-title {
+    color: #203b2b;
+    font-size: 42px !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}
+
+.thankyou-heading {
+    color: #344c3b;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-bottom: 15px !important;
+}
+
+.thankyou-description {
+    max-width: 560px;
+    margin: 0 auto 30px !important;
+    color: #718078;
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+}
+
+.thankyou-info {
+    padding: 22px;
+    margin-bottom: 30px;
+    text-align: left;
+    background: #f5faf6;
+    border: 1px solid #e2eee4;
+    border-radius: 12px;
+}
+
+.thankyou-info-title {
+    color: #203b2b;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    margin-bottom: 16px !important;
+}
+
+.thankyou-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.thankyou-step:last-child {
+    margin-bottom: 0;
+}
+
+.thankyou-step svg {
+    color: #26964b;
+    font-size: 20px;
+}
+
+.thankyou-step p {
+    color: #64746a;
+    font-size: 14px;
+}
+
+.thankyou-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.thankyou-home-btn {
+    background: #26964b !important;
+    color: #ffffff !important;
+    padding: 12px 24px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    border-radius: 7px !important;
+}
+
+.thankyou-home-btn:hover {
+    background: #1e7d3e !important;
+}
+
+.thankyou-product-btn {
+    color: #26964b !important;
+    border: 1px solid #26964b !important;
+    padding: 12px 24px !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    border-radius: 7px !important;
+}
+
+.thankyou-product-btn:hover {
+    background: #edf7ef !important;
+}
+
+.thankyou-footer {
+    margin-top: 35px !important;
+    color: #344c3b;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+}
+
+.thankyou-footer span {
+    display: block;
+    margin-top: 5px;
+    color: #26964b;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .thankyou-section {
+        padding: 35px 12px;
+    }
+
+    .thankyou-card {
+        padding: 35px 20px;
+    }
+
+    .thankyou-title {
+        font-size: 34px !important;
+    }
+
+    .thankyou-heading {
+        font-size: 16px !important;
+    }
+
+    .thankyou-buttons {
+        flex-direction: column;
+    }
+
+    .thankyou-buttons button {
+        width: 100%;
+    }
+}
