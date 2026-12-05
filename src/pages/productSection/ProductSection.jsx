@@ -120,9 +120,25 @@ const ProductSection = () => {
                                 </Button>
                             </Box>
 
+                            <Box className="product-enquiry-btn">
+                                <Button
+                                    variant="contained"
+                                    fullWidth
+                                    className="product-enquire-now"
+                                    onClick={() =>
+                                        navigate(
+                                            `/request-quote?type=Product&productId=${product._id}&productName=${encodeURIComponent(product.Productname)}`
+                                        )
+                                    }
+                                >
+                                    Request Quote
+                                    <ArrowForwardIcon />
+                                </Button>
+                            </Box>
+
                         </Box>
                     ))}
-                </Box> 
+                </Box>
 
 
 

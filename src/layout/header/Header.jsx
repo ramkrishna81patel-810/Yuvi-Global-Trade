@@ -118,7 +118,7 @@ const Header = () => {
 
               <Button
                 variant="contained"
-                onClick={() => handleNavClick("/request-quote")}
+                onClick={() => navigate("/request-quote?type=Custom")}
                 className="yp-quote-btn"
               >
                 Request a Quote

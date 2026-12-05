@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import {
     Box,
@@ -15,21 +15,39 @@ import RequestQuoteIcon from "@mui/icons-material/RequestQuote";
 import SendIcon from "@mui/icons-material/Send";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 
+import API from "../../config/DataService";
+import { toast } from "react-toastify";
+
 import "./requestquote.css";
 
-const RequestQuote = () => {
+import { useSearchParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { getProducts } from "../../redux-toolkit/feature/productApi";
 
+
+const RequestQuote = () => {
+    const dispatch = useDispatch();
+    const { products } = useSelector((state) => state?.products);
+    console.log(products, 'products')
+    const [searchParams] = useSearchParams();
+
+    const quoteType = searchParams.get("type") || "Custom";
+    const productId = searchParams.get("productId") || "";
+    const productName = searchParams.get("productName") || "";
     const [formData, setFormData] = useState({
-        name: "",
-        company: "",
+        customerName: "",
+        companyName: "",
         email: "",
-        phone: "",
-        product: "",
+        mobile: "",
+        productId: productId,
         quantity: "",
         size: "",
         printing: "",
         message: ""
     });
+
+    const [loading, setLoading] = useState(false);
+
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -40,14 +58,84 @@ const RequestQuote = () => {
         }));
     };
 
-    const handleSubmit = (event) => {
+
+    const resetForm = () => {
+        setFormData({
+            customerName: "",
+            companyName: "",
+            email: "",
+            mobile: "",
+            productId: "",
+            quantity: "",
+            size: "",
+            printing: "",
+            message: ""
+        });
+    };
+
+
+    // Submit Quote Request API
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        console.log("Quote Request:", formData);
+        try {
+            setLoading(true);
 
-        // Connect your backend API here.
+            const quoteRequestData = {
+                customerName: formData.customerName,
+                companyName: formData.companyName,
+                email: formData.email,
+                mobile: formData.mobile,
 
+                quoteType: quoteType,
+
+                productId:
+                    quoteType === "Product"
+                        ? formData.productId
+                        : null,
+
+                quantity: Number(formData.quantity),
+
+                message: formData.message,
+
+                customDetails: {
+                    size: formData.size,
+                    material: "",
+                    gsm: "",
+                    printing: formData.printing,
+                    handleType: ""
+                }
+            };
+
+            const response = await API.post(
+                "/quote-request/add",
+                quoteRequestData
+            );
+
+            toast.success(
+                response.data.message || "Quote request submitted successfully"
+            );
+
+            resetForm();
+
+        } catch (error) {
+            console.error("Quote Request Error:", error);
+
+            toast.error(
+                error.response?.data?.message ||
+                "Something went wrong"
+            );
+
+        } finally {
+            setLoading(false);
+        }
     };
+
+
+
+    useEffect(() => {
+        dispatch(getProducts());
+    }, [])
 
     return (
 
@@ -57,7 +145,7 @@ const RequestQuote = () => {
 
                 <Box className="quote-main-wrapper">
 
-                    {/* Left Information Section */}
+                    {/* LEFT INFORMATION SECTION */}
 
                     <Box className="quote-info-section">
 
@@ -87,11 +175,14 @@ const RequestQuote = () => {
                                 "Bulk order support",
                                 "Quality packaging solutions"
                             ].map((item, index) => {
+
                                 return (
+
                                     <Box
                                         key={index}
                                         className="quote-benefit-item"
                                     >
+
                                         <CheckCircleIcon />
 
                                         <Typography>
@@ -99,7 +190,9 @@ const RequestQuote = () => {
                                         </Typography>
 
                                     </Box>
+
                                 );
+
                             })}
 
                         </Box>
@@ -119,7 +212,7 @@ const RequestQuote = () => {
                     </Box>
 
 
-                    {/* Quote Form Section */}
+                    {/* RIGHT QUOTE FORM SECTION */}
 
                     <Box className="quote-form-section">
 
@@ -132,13 +225,14 @@ const RequestQuote = () => {
                             customized price quotation.
                         </Typography>
 
+
                         <Box
                             component="form"
                             className="quote-form"
                             onSubmit={handleSubmit}
                         >
 
-                            {/* Customer Details */}
+                            {/* CUSTOMER INFORMATION */}
 
                             <Typography className="quote-form-heading">
                                 Customer Information
@@ -146,28 +240,41 @@ const RequestQuote = () => {
 
                             <Grid container spacing={2}>
 
+                                {/* Customer Name */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
+
                                     <TextField
                                         fullWidth
                                         label="Full Name"
-                                        name="name"
-                                        value={formData.name}
+                                        name="customerName"
+                                        value={formData.customerName}
                                         onChange={handleChange}
                                         required
                                     />
+
                                 </Grid>
 
+
+                                {/* Company Name */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
+
                                     <TextField
                                         fullWidth
                                         label="Company Name"
-                                        name="company"
-                                        value={formData.company}
+                                        name="companyName"
+                                        value={formData.companyName}
                                         onChange={handleChange}
                                     />
+
                                 </Grid>
 
+
+                                {/* Email */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
+
                                     <TextField
                                         fullWidth
                                         label="Email Address"
@@ -177,60 +284,73 @@ const RequestQuote = () => {
                                         onChange={handleChange}
                                         required
                                     />
+
                                 </Grid>
 
+
+                                {/* Mobile */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
+
                                     <TextField
                                         fullWidth
                                         label="Phone Number"
-                                        name="phone"
-                                        value={formData.phone}
+                                        name="mobile"
+                                        value={formData.mobile}
                                         onChange={handleChange}
                                         required
                                     />
+
                                 </Grid>
 
                             </Grid>
 
 
-                            {/* Product Details */}
+                            {/* PRODUCT REQUIREMENTS */}
 
                             <Typography className="quote-form-heading">
                                 Product Requirements
                             </Typography>
-
                             <Grid container spacing={2}>
 
+
+                                {quoteType === "Product" && (
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            fullWidth
+                                            label="Selected Product"
+                                            value={productName || ""}
+                                            disabled
+                                        />
+                                    </Grid>
+                                )}
+
+                                {quoteType === "Custom" && (
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <TextField
+                                            select
+                                            fullWidth
+                                            label="Choose Existing Product (Optional)"
+                                            name="productId"
+                                            value={formData.productId || ""}
+                                            onChange={handleChange}
+                                        >
+                                            <MenuItem value="not-listed">
+                                                Not Listed - Custom Product
+                                            </MenuItem>
+
+                                            {products?.data?.map((product) => (
+                                                <MenuItem key={product._id} value={product._id}>
+                                                    {product.Productname}
+                                                </MenuItem>
+                                            ))}
+                                        </TextField>
+                                    </Grid>
+                                )}
+                                {/* Quantity */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
-                                    <TextField
-                                        select
-                                        fullWidth
-                                        label="Select Product"
-                                        name="product"
-                                        value={formData.product}
-                                        onChange={handleChange}
-                                        required
-                                    >
-                                        <MenuItem value="Kraft Paper Bags">
-                                            Kraft Paper Bags
-                                        </MenuItem>
 
-                                        <MenuItem value="Shopping Paper Bags">
-                                            Shopping Paper Bags
-                                        </MenuItem>
-
-                                        <MenuItem value="Gift Paper Bags">
-                                            Gift Paper Bags
-                                        </MenuItem>
-
-                                        <MenuItem value="Printed Paper Bags">
-                                            Printed Paper Bags
-                                        </MenuItem>
-
-                                    </TextField>
-                                </Grid>
-
-                                <Grid size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         select
                                         fullWidth
@@ -240,27 +360,33 @@ const RequestQuote = () => {
                                         onChange={handleChange}
                                         required
                                     >
+
                                         {[
-                                            "500 Bags",
-                                            "1000 Bags",
-                                            "2000 Bags",
-                                            "5000 Bags",
-                                            "10000 Bags",
-                                            "Custom Quantity"
-                                        ].map((item) => {
-                                            return (
-                                                <MenuItem
-                                                    key={item}
-                                                    value={item}
-                                                >
-                                                    {item}
-                                                </MenuItem>
-                                            );
-                                        })}
+                                            { label: "500 Bags", value: 500 },
+                                            { label: "1000 Bags", value: 1000 },
+                                            { label: "2000 Bags", value: 2000 },
+                                            { label: "5000 Bags", value: 5000 },
+                                            { label: "10000 Bags", value: 10000 }
+                                        ].map((item) => (
+
+                                            <MenuItem
+                                                key={item.value}
+                                                value={item.value}
+                                            >
+                                                {item.label}
+                                            </MenuItem>
+
+                                        ))}
+
                                     </TextField>
+
                                 </Grid>
 
+
+                                {/* Bag Size */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
+
                                     <TextField
                                         select
                                         fullWidth
@@ -270,25 +396,32 @@ const RequestQuote = () => {
                                         onChange={handleChange}
                                         required
                                     >
+
                                         {[
                                             "Small",
                                             "Medium",
                                             "Large",
                                             "Custom Size"
-                                        ].map((item) => {
-                                            return (
-                                                <MenuItem
-                                                    key={item}
-                                                    value={item}
-                                                >
-                                                    {item}
-                                                </MenuItem>
-                                            );
-                                        })}
+                                        ].map((item) => (
+
+                                            <MenuItem
+                                                key={item}
+                                                value={item}
+                                            >
+                                                {item}
+                                            </MenuItem>
+
+                                        ))}
+
                                     </TextField>
+
                                 </Grid>
 
+
+                                {/* Printing Requirement */}
+
                                 <Grid size={{ xs: 12, sm: 6 }}>
+
                                     <TextField
                                         select
                                         fullWidth
@@ -297,6 +430,7 @@ const RequestQuote = () => {
                                         value={formData.printing}
                                         onChange={handleChange}
                                     >
+
                                         <MenuItem value="Logo Printing">
                                             Logo Printing
                                         </MenuItem>
@@ -308,10 +442,16 @@ const RequestQuote = () => {
                                         <MenuItem value="Without Printing">
                                             Without Printing
                                         </MenuItem>
+
                                     </TextField>
+
                                 </Grid>
 
+
+                                {/* Additional Requirements */}
+
                                 <Grid size={{ xs: 12 }}>
+
                                     <TextField
                                         fullWidth
                                         multiline
@@ -322,12 +462,13 @@ const RequestQuote = () => {
                                         onChange={handleChange}
                                         placeholder="Tell us about your bag size, design, handle type or other requirements..."
                                     />
+
                                 </Grid>
 
                             </Grid>
 
 
-                            {/* Submit Button */}
+                            {/* SUBMIT BUTTON */}
 
                             <Button
                                 type="submit"
@@ -335,9 +476,16 @@ const RequestQuote = () => {
                                 fullWidth
                                 endIcon={<SendIcon />}
                                 className="quote-submit-btn"
+                                disabled={loading}
                             >
-                                Submit Quote Request
+
+                                {loading
+                                    ? "Submitting..."
+                                    : "Submit Quote Request"
+                                }
+
                             </Button>
+
 
                             <Typography className="quote-form-note">
                                 Our team will review your requirements
@@ -353,7 +501,41 @@ const RequestQuote = () => {
             </Container>
 
         </Box>
+
     );
+
 };
 
-export default RequestQuote;
+
+
+
+export const ProductQuoteRequest = ({ products }) => {
+
+    return (
+
+        <RequestQuote
+            quoteType="Product"
+            products={products}
+        />
+
+    );
+
+};
+
+
+
+
+export const CustomQuoteRequest = () => {
+
+    return (
+
+        <RequestQuote
+            quoteType="Custom"
+        />
+
+    );
+
+};
+
+
+export default ProductQuoteRequest;
