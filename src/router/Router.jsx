@@ -12,7 +12,6 @@ import FeatureDetails from '../pages/WhyChoose/FeatureDetails';
 import RequestQuote from '../pages/RequestQuote/RequestQuote';
 import EnquiryComponent from '../pages/productSection/ProductEnquiry';
 import ThankYou from '../pages/Thankyou/Thankyou';
-import AddQuote from '../pages/RequestQuote/AddQuote';
 
 
 const AllRouter = () => {
