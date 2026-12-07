@@ -267,3 +267,127 @@
     }
 
 }
+
+
+.quote-response-container {
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.quote-response-card {
+    padding: 35px;
+    border: 1px solid #e5eaf2;
+    border-radius: 14px !important;
+    background: #ffffff;
+}
+
+.quote-response-brand {
+    text-align: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.quote-response-brand h5 {
+    color: #1760ed;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.quote-response-brand p {
+    color: #7b8798;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.quote-response-title {
+    margin-top: 25px !important;
+    font-weight: 700 !important;
+    color: #263449;
+    text-align: center;
+}
+
+.quote-response-subtitle {
+    text-align: center;
+    color: #788496;
+    margin-top: 8px !important;
+}
+
+.quote-response-details {
+    margin-top: 28px;
+    padding: 18px;
+    background: #f7f9fc;
+    border-radius: 10px;
+}
+
+.quote-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 5px;
+    border-bottom: 1px solid #e3e8f0;
+    color: #5d6878;
+}
+
+.quote-detail-row strong {
+    color: #263449;
+    text-align: right;
+}
+
+.quote-detail-row:last-child {
+    border-bottom: none;
+}
+
+.quote-total {
+    color: #1760ed;
+    font-size: 17px;
+}
+
+.quote-total strong {
+    color: #1760ed;
+}
+
+.quote-confirm-text {
+    text-align: center;
+    margin-top: 25px !important;
+    color: #657184;
+}
+
+.quote-response-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.quote-response-actions button {
+    flex: 1;
+    padding: 12px;
+    text-transform: none;
+    font-weight: 600;
+}
+
+.quote-response-loading {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    .quote-response-container {
+        padding: 20px 12px;
+    }
+
+    .quote-response-card {
+        padding: 22px 16px;
+    }
+
+    .quote-detail-row {
+        font-size: 13px;
+    }
+
+    .quote-response-actions {
+        flex-direction: column;
+    }
+}

@@ -12,12 +12,14 @@ import FeatureDetails from '../pages/WhyChoose/FeatureDetails';
 import RequestQuote from '../pages/RequestQuote/RequestQuote';
 import EnquiryComponent from '../pages/productSection/ProductEnquiry';
 import ThankYou from '../pages/Thankyou/Thankyou';
+import QuoteResponse from '../pages/RequestQuote/QuoteResponse';
 
 
 const AllRouter = () => {
     return (
         <BrowserRouter>
             <Routes>
+
 
                 {/* Auth Layout */}
                 <Route element={<AuthLayout />}>
@@ -40,7 +42,10 @@ const AllRouter = () => {
                     <Route path="/request-quote" element={<RequestQuote />} />
                     <Route path="/product-enquiry/:id" element={<EnquiryComponent />} />
                     <Route path="/thank-you" element={<ThankYou />} />
-                  
+                    <Route
+                        path="/quote-response/:token"
+                        element={<QuoteResponse />}
+                    />
 
 
                 </Route>
